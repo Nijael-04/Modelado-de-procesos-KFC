@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelado de Procesos KFC - Arquitectura Empresarial</title>
+    <meta name="description" content="Presentación interactiva sobre el modelado de procesos de KFC.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Background elements -->
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        
+        <!-- Presentation Container -->
+        <div class="presentation-container">
+            <img src="logo.png" alt="KFC Logo Pequeño" class="corner-logo" id="corner-logo">
+            
+            <!-- Slides -->
+            <div class="slides">
+                
+                <!-- Slide 0: Intro -->
+                <div class="slide active" id="slide-0">
+                    <div class="glass-card text-center">
+                        <div class="kfc-logo">
+                            <img src="logo.png" alt="KFC Logo" style="max-height: min(20vh, 150px); width: auto;">
+                        </div>
+                        <h1>Modelado de Procesos de KFC</h1>
+                        <h2>Arquitectura Empresarial</h2>
+                        <div class="narrative-text" style="max-width: 800px; margin: 1rem auto;">
+                            Análisis del ecosistema de procesos de KFC y su orquestación a escala global bajo el modelo de franquicia.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 1: Contexto -->
+                <div class="slide" id="slide-1">
+                    <div class="glass-card">
+                        <h2>El Enfoque de Procesos en KFC</h2>
+                        <div class="slide-content-split">
+                            <div class="text-content">
+                                <p class="narrative-text" style="margin-bottom: 1rem;">
+                                    El mapa de procesos resulta especialmente pertinente porque KFC opera bajo franquicias (99%). Su creación de valor no reside en preparar el producto localmente, sino en construir y orquestar una red global.
+                                </p>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 0.8rem; font-size: min(1.1rem, 2vh); color: var(--text-secondary);"><i class="ri-check-double-line" style="color: var(--kfc-red); margin-right: 10px;"></i> <strong>Cliente Directo:</strong> El franquiciado.</li>
+                                    <li style="font-size: min(1.1rem, 2vh); color: var(--text-secondary);"><i class="ri-check-double-line" style="color: var(--kfc-red); margin-right: 10px;"></i> <strong>Procesos Primarios:</strong> Entregan valor a la red.</li>
+                                </ul>
+                            </div>
+                            <div class="diagram-container">
+                                <svg viewBox="0 0 400 300" width="100%" height="100%">
+                                    <defs>
+                                        <linearGradient id="gradRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#E4002B;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#800018;stop-opacity:1" />
+                                        </linearGradient>
+                                        <filter id="glow">
+                                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                            <feMerge>
+                                                <feMergeNode in="coloredBlur"/>
+                                                <feMergeNode in="SourceGraphic"/>
+                                            </feMerge>
+                                        </filter>
+                                    </defs>
+                                    <path d="M200,80 L100,200" stroke="rgba(0,0,0,0.15)" stroke-width="3" fill="none" />
+                                    <path d="M200,80 L200,200" stroke="rgba(0,0,0,0.15)" stroke-width="3" fill="none" />
+                                    <path d="M200,80 L300,200" stroke="rgba(0,0,0,0.15)" stroke-width="3" fill="none" />
+                                    <circle cx="0" cy="0" r="4" fill="#E4002B" filter="url(#glow)">
+                                        <animateMotion path="M200,80 L100,200" dur="2s" repeatCount="indefinite" />
+                                    </circle>
+                                    <circle cx="0" cy="0" r="4" fill="#E4002B" filter="url(#glow)">
+                                        <animateMotion path="M200,80 L200,200" dur="2s" begin="0.5s" repeatCount="indefinite" />
+                                    </circle>
+                                    <circle cx="0" cy="0" r="4" fill="#E4002B" filter="url(#glow)">
+                                        <animateMotion path="M200,80 L300,200" dur="2s" begin="1s" repeatCount="indefinite" />
+                                    </circle>
+                                    <rect x="140" y="40" width="120" height="40" rx="8" fill="url(#gradRed)" filter="url(#glow)"/>
+                                    <text x="200" y="65" fill="#fff" font-family="Outfit" font-size="16" font-weight="bold" text-anchor="middle">KFC Matriz</text>
+                                    <rect x="60" y="200" width="80" height="30" rx="5" fill="#ffffff" stroke="#E4002B" stroke-width="2" filter="url(#glow)"/>
+                                    <text x="100" y="220" fill="#111111" font-family="Outfit" font-size="12" font-weight="bold" text-anchor="middle">Franquicia A</text>
+                                    <rect x="160" y="200" width="80" height="30" rx="5" fill="#ffffff" stroke="#E4002B" stroke-width="2" filter="url(#glow)"/>
+                                    <text x="200" y="220" fill="#111111" font-family="Outfit" font-size="12" font-weight="bold" text-anchor="middle">Franquicia B</text>
+                                    <rect x="260" y="200" width="80" height="30" rx="5" fill="#ffffff" stroke="#E4002B" stroke-width="2" filter="url(#glow)"/>
+                                    <text x="300" y="220" fill="#111111" font-family="Outfit" font-size="12" font-weight="bold" text-anchor="middle">Franquicia C</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Nivel 0 (Imagen 1 HTML Version) -->
+                <div class="slide" id="slide-2">
+                    <div class="glass-card">
+                        <h2>Mapa de Procesos: Nivel 0</h2>
+                        <div class="slide-content-vertical" style="justify-content: center;">
+                            <div class="mapa-nivel-0">
+                                <!-- Estratégicos -->
+                                <div class="mapa-row">
+                                    <div class="row-label yellow">Procesos<br>Estratégicos</div>
+                                    <div class="cards-container">
+                                        <div class="mapa-card">Planeamiento estratégico</div>
+                                        <div class="mapa-card">Gestión de marca y estándares</div>
+                                        <div class="mapa-card">Gobierno corporativo y de TI</div>
+                                        <div class="mapa-card">Gestión de la innovación</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Primarios -->
+                                <div class="mapa-row">
+                                    <div class="row-label red">Procesos<br>primarios<br><small>(cadena de valor)</small></div>
+                                    <div class="cards-container flow-row">
+                                        <div class="flow-text">Mercado /<br>franquiciado</div>
+                                        <i class="ri-arrow-right-fill large-arrow"></i>
+                                        <div class="mapa-card highlight">Desarrollo de producto y menú</div>
+                                        <i class="ri-arrow-right-fill large-arrow"></i>
+                                        <div class="mapa-card highlight">Gestión de la red de franquicias</div>
+                                        <i class="ri-arrow-right-fill large-arrow"></i>
+                                        <div class="mapa-card highlight">Gestión de la cadena de suministro</div>
+                                        <i class="ri-arrow-right-fill large-arrow"></i>
+                                        <div class="mapa-card highlight">Gestión de marketing y demanda</div>
+                                        <i class="ri-arrow-right-fill large-arrow"></i>
+                                        <div class="flow-text">Cliente<br>atendido</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Apoyo -->
+                                <div class="mapa-row">
+                                    <div class="row-label green">Procesos<br>de apoyo</div>
+                                    <div class="cards-container">
+                                        <div class="mapa-card">Gestión de TI e infraestructura</div>
+                                        <div class="mapa-card">Gestión del talento humano</div>
+                                        <div class="mapa-card">Gestión financiera y administrativa</div>
+                                        <div class="mapa-card">Gestión legal y de cumplimiento</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Tabla 1 Emulada (Clasificación Nivel 0) -->
+                <div class="slide" id="slide-3">
+                    <div class="glass-card">
+                        <h2>Clasificación y Justificación (Nivel 0)</h2>
+                        <div class="data-table-container">
+                            <div class="table-tabs">
+                                <button class="tab-btn active" onclick="showTab(event, 'tab-estrategico')">Estratégicos</button>
+                                <button class="tab-btn" onclick="showTab(event, 'tab-primario')">Primarios</button>
+                                <button class="tab-btn" onclick="showTab(event, 'tab-apoyo')">De Apoyo</button>
+                            </div>
+                            
+                            <!-- Estratégicos -->
+                            <div id="tab-estrategico" class="tab-content active">
+                                <div class="data-grid">
+                                    <div class="data-card">
+                                        <div class="data-card-type type-estrategico">Estratégico</div>
+                                        <div class="data-card-title">Planeamiento estratégico</div>
+                                        <div class="data-card-desc">Define el rumbo, los mercados y las metas de expansión del conjunto de la organización.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-estrategico">Estratégico</div>
+                                        <div class="data-card-title">Gestión de marca y estándares</div>
+                                        <div class="data-card-desc">Establece qué significa la marca KFC y los estándares globales que el resto de procesos debe cumplir.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-estrategico">Estratégico</div>
+                                        <div class="data-card-title">Gobierno corporativo y de TI</div>
+                                        <div class="data-card-desc">Decide las inversiones, las políticas y el control del desempeño; corresponde al sistema de gobierno analizado con COBIT.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-estrategico">Estratégico</div>
+                                        <div class="data-card-title">Gestión de la innovación</div>
+                                        <div class="data-card-desc">Orienta las apuestas tecnológicas (inteligencia artificial y plataformas) que guían la evolución de la compañía.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Primarios -->
+                            <div id="tab-primario" class="tab-content">
+                                <div class="data-grid">
+                                    <div class="data-card">
+                                        <div class="data-card-type type-primario">Primario</div>
+                                        <div class="data-card-title">Desarrollo de producto y menú</div>
+                                        <div class="data-card-desc">Crea la oferta —receta, nuevos productos y adaptación local— que define el valor percibido por el cliente.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-primario">Primario</div>
+                                        <div class="data-card-title">Gestión de la red de franquicias</div>
+                                        <div class="data-card-desc">Es el núcleo del negocio del franquiciador: captar, otorgar y sostener franquicias es el servicio que la matriz ofrece.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-primario">Primario</div>
+                                        <div class="data-card-title">Gestión de la cadena de suministro</div>
+                                        <div class="data-card-desc">Abastece a la red y aprovecha las economías de escala en compras, uno de los pilares competitivos de la compañía.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-primario">Primario</div>
+                                        <div class="data-card-title">Gestión de marketing y demanda</div>
+                                        <div class="data-card-desc">Construye la marca y genera demanda ante el consumidor mediante la oferta omnicanal.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Apoyo -->
+                            <div id="tab-apoyo" class="tab-content">
+                                <div class="data-grid">
+                                    <div class="data-card">
+                                        <div class="data-card-type type-apoyo">Apoyo</div>
+                                        <div class="data-card-title">Gestión de TI e infraestructura</div>
+                                        <div class="data-card-desc">Provee las plataformas y la infraestructura que habilitan la operación de los demás procesos.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-apoyo">Apoyo</div>
+                                        <div class="data-card-title">Gestión del talento humano</div>
+                                        <div class="data-card-desc">Suministra las capacidades y competencias que el resto de procesos necesita para funcionar.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-apoyo">Apoyo</div>
+                                        <div class="data-card-title">Gestión financiera y administrativa</div>
+                                        <div class="data-card-desc">Administra los recursos económicos y el soporte administrativo de la organización.</div>
+                                    </div>
+                                    <div class="data-card">
+                                        <div class="data-card-type type-apoyo">Apoyo</div>
+                                        <div class="data-card-title">Gestión legal y de cumplimiento</div>
+                                        <div class="data-card-desc">Ejecuta los servicios legales —contratos, receta, normativa— que requieren los demás procesos.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Nivel 1 (Imagen 2 HTML Version) -->
+                <div class="slide" id="slide-4">
+                    <div class="glass-card">
+                        <h2>Descomposición: Nivel 1 (Red de Franquicias)</h2>
+                        <div class="slide-content-vertical" style="justify-content: center;">
+                            <div class="flowchart-wrapper">
+                                <div class="flowchart">
+                                    <div class="flow-node start">
+                                        <div class="circle green"></div>
+                                        <span class="node-label">Prospecto interesado</span>
+                                    </div>
+                                    
+                                    <i class="ri-arrow-down-line flow-arrow"></i>
+                                    <div class="flow-node box">Recibir solicitud de franquicia</div>
+                                    
+                                    <i class="ri-arrow-down-line flow-arrow"></i>
+                                    <div class="flow-node box">Evaluar al candidato</div>
+                                    
+                                    <i class="ri-arrow-down-line flow-arrow"></i>
+                                    <div class="diamond-container">
+                                        <div class="diamond-wrapper">
+                                            <div class="diamond-shape"></div>
+                                            <span class="diamond-text">¿Candidato apto?</span>
+                                        </div>
+                                        <!-- Right branch for No -->
+                                        <div class="branch-right">
+                                            <span class="branch-label">No</span>
+                                            <i class="ri-arrow-right-fill flow-arrow horizontal"></i>
+                                            <div class="flow-node box" style="width: auto; padding: min(0.6vh, 4px) min(1vw, 10px);">Notificar rechazo</div>
+                                            <i class="ri-arrow-right-fill flow-arrow horizontal"></i>
+                                            <div class="flow-node end">
+                                                <div class="circle red"></div>
+                                                <span class="node-label">rechazada</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="branch-down-label">Sí</div>
+                                    <i class="ri-arrow-down-line flow-arrow"></i>
+                                    <div class="flow-node box">Firmar contrato y cobrar cuota</div>
+                                    
+                                    <i class="ri-arrow-down-line flow-arrow"></i>
+                                    <div class="flow-node box">Apoyar la apertura</div>
+                                    
+                                    <i class="ri-arrow-down-line flow-arrow"></i>
+                                    <div class="flow-node box">Supervisar operación y renovar</div>
+                                    
+                                    <i class="ri-arrow-down-line flow-arrow"></i>
+                                    <div class="flow-node end">
+                                        <div class="circle red"></div>
+                                        <span class="node-label">Franquicia operando</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5: Tabla 2 Emulada (Justificación Nivel 1) -->
+                <div class="slide" id="slide-5">
+                    <div class="glass-card">
+                        <h2>Elementos del Diagrama (Nivel 1)</h2>
+                        <div class="data-table-container" style="justify-content: center;">
+                            <table class="compact-table">
+                                <thead>
+                                    <tr>
+                                        <th>Elemento del flujo</th>
+                                        <th>Justificación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="col-elemento">Inicio: prospecto interesado</td>
+                                        <td class="col-justificacion">Evento de inicio que representa la entrada del proceso en el mapa de nivel 0, es decir, la demanda de nuevas franquicias.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-elemento">Recibir solicitud de franquicia</td>
+                                        <td class="col-justificacion">Formaliza el interés del prospecto y abre el expediente que se evaluará.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-elemento">Evaluar al candidato</td>
+                                        <td class="col-justificacion">Verifica la capacidad financiera, la experiencia y el ajuste al mercado, condición para proteger los estándares de la marca.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-elemento">Compuerta: ¿candidato apto?</td>
+                                        <td class="col-justificacion">Punto de decisión exclusiva que separa a los candidatos aprobados de los rechazados.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-elemento">Notificar rechazo (fin)</td>
+                                        <td class="col-justificacion">Cierra el proceso para los candidatos no aptos mediante un evento de fin distinto al del flujo principal.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-elemento">Firmar contrato y cobrar cuota</td>
+                                        <td class="col-justificacion">Otorga la licencia y genera el ingreso por cuota inicial, una de las fuentes de ingresos del modelo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-elemento">Apoyar la apertura</td>
+                                        <td class="col-justificacion">Acompaña la puesta en marcha del local —ubicación, capacitación y estándares— para asegurar una operación conforme.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-elemento">Supervisar operación y renovar</td>
+                                        <td class="col-justificacion">Mantiene el control de estándares, el cobro de regalías y la renovación del contrato a lo largo de la relación.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="col-elemento">Fin: franquicia operando</td>
+                                        <td class="col-justificacion">Evento de fin que coincide con la salida del proceso en el mapa de nivel 0.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 6: Conclusiones -->
+                <div class="slide" id="slide-6">
+                    <div class="glass-card text-center">
+                        <h2>Conclusiones</h2>
+                        <div class="narrative-text" style="max-width: 900px; margin: 0 auto;">
+                            El mapa de nivel 0 y la descomposición de nivel 1 evidencian la coherencia entre la estrategia de la compañía y su arquitectura de procesos.
+                            <br><br>
+                            La creación de valor de KFC se concentra en <strong>orquestar una red de franquicias</strong> mediante plataformas tecnológicas compartidas y estandarización de calidad, asegurando que la estrategia se traduzca en una secuencia controlada de actividades y decisiones.
+                        </div>
+                        <div class="kfc-logo" style="margin-top: 3rem; font-size: min(4rem, 8vh);">
+                            <i class="ri-global-line"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Controles Inferiores -->
+            <div class="controls">
+                <button class="btn" id="prev-btn" disabled><i class="ri-arrow-left-s-line"></i> Anterior</button>
+                <div class="dots" id="dots-container">
+                    <!-- Los puntos se generan con JS -->
+                </div>
+                <button class="btn" id="next-btn">Siguiente <i class="ri-arrow-right-s-line"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const dotsContainer = document.getElementById('dots-container');
+        const cornerLogo = document.getElementById('corner-logo');
+        let currentSlide = 0;
+
+        // Generar puntos de navegación
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if(index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateControls() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            
+            if(cornerLogo) {
+                cornerLogo.style.opacity = currentSlide === 0 ? '0' : '1';
+                cornerLogo.style.pointerEvents = currentSlide === 0 ? 'none' : 'auto';
+            }
+        }
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            updateControls();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if(currentSlide > 0) goToSlide(currentSlide - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if(currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+        });
+
+        // Soporte para flechas del teclado
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === 'Space') {
+                if(currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+            }
+            if(e.key === 'ArrowLeft') {
+                if(currentSlide > 0) goToSlide(currentSlide - 1);
+            }
+        });
+
+        // Tabs Logic
+        function showTab(event, tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            btns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
